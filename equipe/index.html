@@ -55,16 +55,17 @@
 <section class="block" id="demande"><div class="wrap">
   <div class="req">
     <div><h2>Demander un accès.</h2><p class="sub">Orbite Équipe n'est pas en téléchargement libre. Dites-nous qui vous êtes : on vous recontacte pour une démo et l'installation sur votre serveur.</p><p class="fine">Pas de compte à créer ici. Vos réponses servent seulement à vous répondre.</p></div>
-    <form id="reqForm" action="https://formsubmit.co/ajax/orbite.officiel@gmail.com" method="POST">
+    <form id="reqForm" action="https://api.web3forms.com/submit" method="POST">
       <label>Nom<input name="nom" autocomplete="name" required></label>
       <label>Entreprise<input name="entreprise" autocomplete="organization" required></label>
       <label>E-mail pro<input name="email" type="email" autocomplete="email" required></label>
       <label>Taille de l'équipe<select name="taille"><option>2 à 5 personnes</option><option>6 à 15 personnes</option><option>16 à 30 personnes</option><option>Plus de 30</option></select></label>
       <label class="full">Votre besoin (facultatif)<textarea name="besoin"></textarea></label>
-      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_subject" value="Demande d'accès Orbite Équipe (FR)">
-      <div class="full act"><span class="st" id="reqSt" role="status"></span><button class="btn primary" data-sending="Envoi… ça peut prendre quelques secondes" data-ok="Merci, c'est envoyé. On vous répond très vite." data-err="L'envoi n'a pas marché. Réessayez dans un instant.">Envoyer la demande</button></div>
+      <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+      <input type="hidden" name="from_name" value="Site Orbite">
+      <input type="hidden" name="subject" value="Demande d'accès Orbite Équipe (FR)">
+      <div class="full act"><span class="st" id="reqSt" role="status"></span><button class="btn primary" data-sending="Envoi…" data-ok="Merci, c'est envoyé. On vous répond très vite." data-err="L'envoi n'a pas marché. Réessayez dans un instant.">Envoyer la demande</button></div>
     </form>
   </div>
 </div></section>
@@ -77,8 +78,8 @@
 <script>
 document.querySelectorAll('.lang a').forEach((a)=>a.addEventListener('click',()=>{try{localStorage.setItem('orbite-lang',a.dataset.l)}catch(e){}}));
 (()=>{const f=document.getElementById('reqForm'),st=document.getElementById('reqSt'),b=f.querySelector('button');
-f.addEventListener('submit',async(e)=>{e.preventDefault();if(f._honey.value)return;b.disabled=true;st.className='st';st.textContent=b.dataset.sending;
-const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);try{const r=await fetch(f.action,{method:'POST',signal:ac.signal,body:JSON.stringify(Object.fromEntries(new FormData(f))),headers:{'Content-Type':'application/json',Accept:'application/json'}});const j=await r.json().catch(()=>({}));if(/activ/i.test(j.message||'')){st.className='st err';st.textContent="Le formulaire est en cours d'activation : réessayez un peu plus tard.";}else{if(!r.ok||String(j.success)==='false')throw 0;f.reset();st.className='st ok';st.textContent=b.dataset.ok;}}catch(_){st.className='st err';st.textContent=b.dataset.err;}clearTimeout(to);b.disabled=false;});})();
+f.addEventListener('submit',async(e)=>{e.preventDefault();if(f.botcheck.value)return;b.disabled=true;st.className='st';st.textContent=b.dataset.sending;
+const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);try{const r=await fetch(f.action,{method:'POST',signal:ac.signal,body:JSON.stringify(Object.fromEntries(new FormData(f))),headers:{'Content-Type':'application/json',Accept:'application/json'}});const j=await r.json().catch(()=>({}));if(/activ/i.test(j.message||'')){st.className='st err';st.textContent="Le formulaire est en cours d'activation : réessayez un peu plus tard.";}else{if(!r.ok||String(j.success)==='false')throw 0;f.reset();st.className='st ok';st.textContent=b.dataset.ok;}}catch(_){st.className='st err';st.textContent=b.dataset.err;}clearTimeout(to);b.disabled=false;});})();
 </script>
 </body>
 </html>
