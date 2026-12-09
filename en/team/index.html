@@ -64,7 +64,7 @@
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_subject" value="Demande d'accès Orbite Équipe (EN)">
-      <div class="full act"><span class="st" id="reqSt" role="status"></span><button class="btn primary" data-sending="Sending…" data-ok="Thanks, it is sent. We will get back to you soon." data-err="Sending failed. Please try again in a moment.">Send request</button></div>
+      <div class="full act"><span class="st" id="reqSt" role="status"></span><button class="btn primary" data-sending="Sending… this can take a few seconds" data-ok="Thanks, it is sent. We will get back to you soon." data-err="Sending failed. Please try again in a moment.">Send request</button></div>
     </form>
   </div>
 </div></section>
@@ -78,7 +78,7 @@
 document.querySelectorAll('.lang a').forEach((a)=>a.addEventListener('click',()=>{try{localStorage.setItem('orbite-lang',a.dataset.l)}catch(e){}}));
 (()=>{const f=document.getElementById('reqForm'),st=document.getElementById('reqSt'),b=f.querySelector('button');
 f.addEventListener('submit',async(e)=>{e.preventDefault();if(f._honey.value)return;b.disabled=true;st.className='st';st.textContent=b.dataset.sending;
-const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);try{const r=await fetch(f.action,{method:'POST',signal:ac.signal,body:JSON.stringify(Object.fromEntries(new FormData(f))),headers:{'Content-Type':'application/json',Accept:'application/json'}});const j=await r.json().catch(()=>({}));if(/activ/i.test(j.message||'')){st.className='st err';st.textContent="The form is being activated: please try again a little later.";}else{if(!r.ok||String(j.success)==='false')throw 0;f.reset();st.className='st ok';st.textContent=b.dataset.ok;}}catch(_){st.className='st err';st.textContent=b.dataset.err;}clearTimeout(to);b.disabled=false;});})();
+const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);try{const r=await fetch(f.action,{method:'POST',signal:ac.signal,body:JSON.stringify(Object.fromEntries(new FormData(f))),headers:{'Content-Type':'application/json',Accept:'application/json'}});const j=await r.json().catch(()=>({}));if(/activ/i.test(j.message||'')){st.className='st err';st.textContent="The form is being activated: please try again a little later.";}else{if(!r.ok||String(j.success)==='false')throw 0;f.reset();st.className='st ok';st.textContent=b.dataset.ok;}}catch(_){st.className='st err';st.textContent=b.dataset.err;}clearTimeout(to);b.disabled=false;});})();
 </script>
 </body>
 </html>
