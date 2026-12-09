@@ -78,8 +78,7 @@
 document.querySelectorAll('.lang a').forEach((a)=>a.addEventListener('click',()=>{try{localStorage.setItem('orbite-lang',a.dataset.l)}catch(e){}}));
 (()=>{const f=document.getElementById('reqForm'),st=document.getElementById('reqSt'),b=f.querySelector('button');
 f.addEventListener('submit',async(e)=>{e.preventDefault();if(f._honey.value)return;b.disabled=true;st.className='st';st.textContent=b.dataset.sending;
-try{const r=await fetch(f.action,{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f))),headers:{'Content-Type':'application/json',Accept:'application/json'}});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;f.reset();st.className='st ok';st.textContent=b.dataset.ok;}
-catch(_){st.className='st err';st.textContent=b.dataset.err;}b.disabled=false;});})();
+const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);try{const r=await fetch(f.action,{method:'POST',signal:ac.signal,body:JSON.stringify(Object.fromEntries(new FormData(f))),headers:{'Content-Type':'application/json',Accept:'application/json'}});const j=await r.json().catch(()=>({}));if(/activ/i.test(j.message||'')){st.className='st err';st.textContent="Le formulaire est en cours d'activation : réessayez un peu plus tard.";}else{if(!r.ok||String(j.success)==='false')throw 0;f.reset();st.className='st ok';st.textContent=b.dataset.ok;}}catch(_){st.className='st err';st.textContent=b.dataset.err;}clearTimeout(to);b.disabled=false;});})();
 </script>
 </body>
 </html>
